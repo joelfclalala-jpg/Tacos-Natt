@@ -1,0 +1,2259 @@
+
+/* ============================================
+   TAQUERÍA - DISEÑO MODERNO Y ELEGANTE
+============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --cafe: #40251B;
+  --terracota: #A84F32;
+  --crema: #F8F0E4;
+  --blanco: #FFFFFF;
+  --texto: #493A32;
+  --borde: #E5D6C4;
+}
+
+/* ============================================
+   CONFIGURACIÓN GENERAL
+============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.aplicacion {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   ENCABEZADO
+============================================ */
+
+.encabezado {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--blanco);
+  padding: 12px 4%;
+  border-bottom: 2px solid var(--borde);
+  box-shadow: 0 4px 15px rgba(64, 37, 27, 0.10);
+}
+
+.marca-taqueria {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.logo-taco {
+  width: 58px;
+  height: 58px;
+  padding: 3px;
+  background: white;
+  border: 2px solid var(--borde);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.logo-taco svg {
+  width: 100%;
+  height: 100%;
+}
+
+.texto-marca {
+  text-align: left;
+}
+
+.texto-marca h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  color: var(--cafe);
+  letter-spacing: 2px;
+}
+
+.texto-marca p {
+  color: var(--terracota);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   MENÚ PRINCIPAL
+============================================ */
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu > a,
+.menu-admin > a {
+  display: inline-block;
+  padding: 9px 13px;
+  color: var(--cafe);
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.menu > a:hover,
+.menu-admin > a:hover {
+  color: white !important;
+  background: var(--terracota);
+  border-color: var(--terracota);
+}
+
+.menu-admin {
+  position: relative;
+}
+
+.menu-admin > .boton-admin {
+  color: white !important;
+  background: var(--cafe);
+  border-color: var(--cafe);
+}
+
+/* SUBMENÚ */
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 185px;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(64, 37, 27, 0.15);
+}
+
+.menu-admin:hover .submenu,
+.menu-admin:focus-within .submenu {
+  display: block;
+}
+
+.submenu a {
+  display: block;
+  padding: 11px 13px;
+  color: var(--cafe) !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 5px;
+}
+
+.submenu a:hover {
+  color: white !important;
+  background: var(--terracota);
+}
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+============================================ */
+
+.contenido-principal {
+  width: 100%;
+  max-width: 1250px;
+  flex: 1;
+  min-height: 650px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 5px 20px rgba(64, 37, 27, 0.05);
+}
+
+/* ============================================
+   ESTILOS GENERALES DE APARTADOS
+============================================ */
+
+.contenido-principal section {
+  width: 100%;
+  padding: 65px 7%;
+  background: white;
+  text-align: center;
+}
+
+.contenido-principal section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: var(--cafe);
+  margin-bottom: 22px;
+}
+
+.contenido-principal section h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--terracota);
+  font-size: 29px;
+  margin-bottom: 20px;
+}
+
+.contenido-principal section h3 {
+  color: var(--cafe);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 15px 0;
+}
+
+.contenido-principal section p {
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 12px auto;
+  max-width: 900px;
+}
+
+/* ============================================
+   INICIO
+============================================ */
+
+.seccion-inicio {
+  padding: 65px 6% !important;
+}
+
+.presentacion-inicio {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.texto-inicio {
+  text-align: left;
+}
+
+.subtitulo-inicio {
+  display: inline-block;
+  color: var(--terracota);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.texto-inicio h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  line-height: 1.2;
+  color: var(--cafe);
+  margin: 12px 0 18px;
+}
+
+.texto-inicio h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--terracota);
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+.texto-inicio p {
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: justify;
+  margin-bottom: 17px;
+}
+
+.imagen-inicio img {
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border: 5px solid var(--crema);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(64, 37, 27, 0.15);
+}
+
+/* BENEFICIOS */
+
+.titulo-beneficios {
+  margin: 80px auto 35px;
+  text-align: center;
+}
+
+.titulo-beneficios span {
+  color: var(--terracota);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.titulo-beneficios h2 {
+  color: var(--cafe);
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  margin: 12px 0;
+}
+
+.titulo-beneficios p {
+  color: var(--texto);
+}
+
+.beneficios-inicio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.tarjeta-inicio {
+  padding: 32px 25px;
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-bottom: 4px solid var(--terracota);
+  border-radius: 9px;
+  transition: 0.3s;
+}
+
+.tarjeta-inicio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(64, 37, 27, 0.10);
+}
+
+.tarjeta-inicio h3 {
+  color: var(--cafe);
+  font-size: 22px;
+}
+
+.tarjeta-inicio p {
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* MENSAJE FINAL */
+
+.mensaje-inicio {
+  max-width: 1100px;
+  margin: 60px auto 0;
+  padding: 42px 30px;
+  background: var(--cafe);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.mensaje-inicio h2 {
+  color: white;
+  font-size: 28px;
+}
+
+.mensaje-inicio p {
+  color: white;
+  line-height: 1.8;
+}
+
+/* ============================================
+   TARJETAS GENERALES
+============================================ */
+
+.tarjetas,
+.contenedor-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 35px auto;
+}
+
+.tarjeta {
+  padding: 28px;
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  box-shadow: 0 5px 15px rgba(64, 37, 27, 0.07);
+  transition: 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta h3 {
+  color: var(--cafe);
+}
+
+/* ============================================
+   IMÁGENES Y GALERÍA
+============================================ */
+
+.contenido-principal section img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 4px solid var(--crema);
+  box-shadow: 0 5px 15px rgba(64, 37, 27, 0.10);
+}
+
+/* ============================================
+   FORMULARIOS
+============================================ */
+
+.formulario {
+  width: 100%;
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 35px;
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.formulario label {
+  display: block;
+  color: var(--cafe);
+  font-weight: 700;
+  margin: 15px 0 7px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  padding: 13px;
+  background: white;
+  color: var(--cafe);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid var(--terracota);
+}
+
+/* ============================================
+   BOTONES
+============================================ */
+
+button,
+.boton {
+  padding: 12px 24px;
+  background: var(--terracota);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover,
+.boton:hover {
+  background: var(--cafe);
+}
+
+/* ============================================
+   TABLAS
+============================================ */
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px auto;
+  background: white;
+}
+
+.tabla th {
+  padding: 15px;
+  color: white;
+  background: var(--cafe);
+}
+
+.tabla td {
+  padding: 13px;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+.tabla tr:nth-child(even) {
+  background: var(--crema);
+}
+
+/* ============================================
+   REDES SOCIALES
+============================================ */
+
+.redes a {
+  display: inline-block;
+  padding: 12px 23px;
+  margin: 8px;
+  color: white;
+  background: var(--terracota);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.redes a:hover {
+  background: var(--cafe);
+}
+
+/* ============================================
+   PIE DE PÁGINA
+============================================ */
+
+.pie {
+  width: 100%;
+  padding: 38px 20px;
+  text-align: center;
+  background: var(--cafe);
+  border-top: 5px solid var(--terracota);
+  color: white;
+}
+
+.pie h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: white;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.pie p {
+  color: white;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+/* ============================================
+   RESPONSIVO PARA TABLET Y CELULAR
+============================================ */
+
+@media (max-width: 850px) {
+
+  .presentacion-inicio {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .beneficios-inicio {
+    grid-template-columns: 1fr;
+  }
+
+  .imagen-inicio img {
+    height: 330px;
+  }
+
+  .menu {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+
+  .menu > a,
+  .menu-admin {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .encabezado {
+    padding: 12px;
+  }
+
+  .logo-taco {
+    width: 48px;
+    height: 48px;
+  }
+
+  .texto-marca h1 {
+    font-size: 23px;
+  }
+
+  .texto-marca p {
+    font-size: 9px;
+  }
+
+  .texto-inicio h1 {
+    font-size: 32px;
+  }
+
+  .imagen-inicio img {
+    height: 250px;
+  }
+
+  .contenido-principal section {
+    padding: 40px 20px;
+  }
+
+  .formulario {
+    padding: 20px;
+  }
+}
+
+/* ==================================
+   GALERÍA DE LA TAQUERÍA
+================================== */
+
+.seccion-galeria {
+  padding: 70px 6% !important;
+  background: #FFF8ED !important;
+}
+
+.encabezado-galeria {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.encabezado-galeria span {
+  color: #A84F32;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.encabezado-galeria h2 {
+  color: #40251B !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.encabezado-galeria p {
+  color: #493A32 !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.tarjeta-galeria {
+  display: block;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E5D6C4;
+  border-radius: 11px;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(64, 37, 27, 0.09);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-galeria:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(64, 37, 27, 0.16);
+}
+
+.tarjeta-galeria img {
+  display: block;
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.4s;
+}
+
+.tarjeta-galeria:hover img {
+  transform: scale(1.04);
+}
+
+.informacion-galeria {
+  padding: 18px;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+.informacion-galeria h3 {
+  color: #40251B !important;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.informacion-galeria p {
+  color: #493A32 !important;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 850px) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-galeria img {
+    height: 240px;
+  }
+
+  .encabezado-galeria h2 {
+    font-size: 28px;
+  }
+}
+.imagen-nosotros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-nosotros img {
+  width: 85%;
+  max-width: 420px;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #F5EBDD;
+  box-shadow: 0 6px 18px rgba(64, 37, 27, 0.12);
+}
+
+/* ==========================================
+   ADMINISTRACIÓN DE TACOS - TACOSNATI
+========================================== */
+
+.admin-tacos {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  background: #f7f0e5;
+  color: #493326;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.admin-tacos * {
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.admin-encabezado {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.admin-etiqueta {
+  color: #9c573b;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.admin-encabezado h1 {
+  font-family: Georgia, serif;
+  color: #85472f;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.admin-linea {
+  width: 75px;
+  height: 4px;
+  background: #a85c3b;
+  border-radius: 10px;
+  margin: 15px auto;
+}
+
+.admin-encabezado p:last-child {
+  color: #76675a;
+  font-size: 15px;
+}
+
+/* FORMULARIO */
+
+.formulario-taco {
+  max-width: 950px;
+  margin: 0 auto 40px;
+  background: #fffdf9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e7d8c6;
+  box-shadow: 0 5px 18px rgba(75, 45, 25, .10);
+}
+
+.formulario-titulo {
+  background: #573728;
+  color: white;
+  padding: 20px 25px;
+}
+
+.formulario-titulo h2 {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 0 0 7px;
+}
+
+.formulario-titulo p {
+  color: #f1dfd0;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* TABLA DE CAMPOS */
+
+.campos-taco {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 20px 25px;
+}
+
+.campos-taco tr {
+  border-bottom: 1px solid #eee4d8;
+}
+
+.campos-taco tr:last-child {
+  border-bottom: none;
+}
+
+.campos-taco td {
+  padding: 17px 15px;
+}
+
+.campos-taco td:first-child {
+  width: 28%;
+  color: #60412f;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.campos-taco input,
+.campos-taco select,
+.campos-taco textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  background: #fff;
+  border: 1px solid #ddcbb7;
+  border-radius: 8px;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+.campos-taco textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.campos-taco input:focus,
+.campos-taco select:focus,
+.campos-taco textarea:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 3px rgba(168, 92, 59, .13);
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.campos-taco .fila-botones {
+  text-align: center;
+  padding-top: 22px;
+}
+
+.btn-registrar-taco,
+.btn-cancelar-taco {
+  padding: 13px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  margin: 5px;
+}
+
+.btn-registrar-taco {
+  background: #a85c3b;
+  color: white;
+}
+
+.btn-registrar-taco:hover {
+  background: #75402c;
+  transform: translateY(-2px);
+}
+
+.btn-cancelar-taco {
+  background: #777;
+  color: white;
+}
+
+.btn-cancelar-taco:hover {
+  background: #555;
+}
+
+/* ==========================================
+   TABLA DE PRODUCTOS REGISTRADOS
+========================================== */
+
+.tabla-tacos-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fffdf9;
+  border: 1px solid #e7d8c6;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(75, 45, 25, .10);
+}
+
+/* ENCABEZADO DE PRODUCTOS */
+
+.tabla-tacos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tabla-tacos-header h2 {
+  font-family: Georgia, serif;
+  color: #573728;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.tabla-tacos-header p {
+  color: #817267;
+  font-size: 14px;
+  margin: 0;
+}
+
+.tabla-tacos-total {
+  background: #713b2c;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* BUSCADOR */
+
+.tabla-tacos-buscador {
+  margin-bottom: 20px;
+}
+
+.tabla-tacos-buscador input {
+  width: 100%;
+  max-width: 430px;
+  padding: 13px 17px;
+  border: 1px solid #ddcbb7;
+  border-radius: 9px;
+  background: white;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+}
+
+.tabla-tacos-buscador input:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 3px rgba(168, 92, 59, .12);
+}
+
+/* CONTENEDOR RESPONSIVE */
+
+.tabla-tacos-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #eadfce;
+}
+
+/* TABLA */
+
+.tabla-tacos {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+.tabla-tacos thead {
+  background: #573728;
+  color: white;
+}
+
+.tabla-tacos th {
+  padding: 17px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla-tacos td {
+  padding: 16px 12px;
+  font-size: 13px;
+  color: #584538;
+  border-bottom: 1px solid #eee5db;
+}
+
+.tabla-tacos tbody tr:nth-child(even) {
+  background: #faf5ed;
+}
+
+.tabla-tacos tbody tr:hover {
+  background: #f1e4d5;
+}
+
+/* NOMBRE Y PRECIO */
+
+.taco-nombre {
+  color: #78432e !important;
+  font-weight: bold;
+}
+
+.taco-precio {
+  color: #8c4d30 !important;
+  font-weight: bold;
+}
+
+/* CATEGORÍA */
+
+.taco-categoria {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f1e1cf;
+  color: #78442e;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ACCIONES */
+
+.taco-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn-taco-editar,
+.btn-taco-eliminar {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  white-space: nowrap;
+}
+
+.btn-taco-editar {
+  background: #b47b35;
+}
+
+.btn-taco-editar:hover {
+  background: #895b24;
+}
+
+.btn-taco-eliminar {
+  background: #a94336;
+}
+
+.btn-taco-eliminar:hover {
+  background: #792d25;
+}
+
+/* MENSAJE SIN RESULTADOS */
+
+.tabla-tacos-vacia {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #907d6d !important;
+  font-size: 15px !important;
+}
+
+/* PIE DE TABLA */
+
+.tabla-tacos-footer {
+  text-align: center;
+  padding-top: 20px;
+  color: #988575;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   DISEÑO PARA CELULARES
+========================================== */
+
+@media (max-width: 650px) {
+
+  .admin-tacos {
+    padding: 25px 10px;
+  }
+
+  .admin-encabezado h1 {
+    font-size: 26px;
+  }
+
+  .formulario-titulo {
+    padding: 17px;
+  }
+
+  .campos-taco {
+    padding: 8px;
+  }
+
+  .campos-taco td {
+    padding: 10px 6px;
+  }
+
+  .campos-taco td:first-child {
+    width: 34%;
+    font-size: 12px;
+  }
+
+  .campos-taco input,
+  .campos-taco select,
+  .campos-taco textarea {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .tabla-tacos-card {
+    padding: 15px;
+  }
+
+  .tabla-tacos-header {
+    align-items: flex-start;
+  }
+
+  .tabla-tacos-header h2 {
+    font-size: 21px;
+  }
+
+  .tabla-tacos-total {
+    font-size: 12px;
+  }
+
+  .btn-registrar-taco,
+  .btn-cancelar-taco {
+    padding: 11px 16px;
+  }
+}
+
+/* ==========================================
+   ADMINISTRACIÓN DE CLIENTES - TACOSNATI
+========================================== */
+
+.admin-clientes {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  background: #f7f0e5;
+  color: #493326;
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+.admin-clientes * {
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.clientes-encabezado {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.clientes-etiqueta {
+  color: #9c573b;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.clientes-encabezado h1 {
+  color: #85472f;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.clientes-linea {
+  width: 75px;
+  height: 4px;
+  background: #a85c3b;
+  border-radius: 10px;
+  margin: 15px auto;
+}
+
+.clientes-encabezado p:last-child {
+  color: #76675a;
+  font-size: 15px;
+}
+
+/* FORMULARIO */
+
+.formulario-clientes {
+  max-width: 950px;
+  margin: 0 auto 40px;
+  background: #fffdf9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e7d8c6;
+  box-shadow: 0 5px 18px rgba(75,45,25,.10);
+}
+
+.formulario-clientes-titulo {
+  background: #573728;
+  color: white;
+  padding: 20px 25px;
+}
+
+.formulario-clientes-titulo h2 {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 0 0 7px;
+}
+
+.formulario-clientes-titulo p {
+  color: #f1dfd0;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* TABLA DEL FORMULARIO */
+
+.campos-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 20px 25px;
+}
+
+.campos-clientes tr {
+  border-bottom: 1px solid #eee4d8;
+}
+
+.campos-clientes tr:last-child {
+  border-bottom: none;
+}
+
+.campos-clientes td {
+  padding: 17px 15px;
+}
+
+.campos-clientes td:first-child {
+  width: 28%;
+  color: #60412f;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.campos-clientes input,
+.campos-clientes select,
+.campos-clientes textarea {
+  width: 100%;
+  display: block;
+  padding: 13px 15px;
+  border: 1px solid #ddcbb7;
+  border-radius: 8px;
+  background: white;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+.campos-clientes textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.campos-clientes input:focus,
+.campos-clientes select:focus,
+.campos-clientes textarea:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 3px rgba(168,92,59,.13);
+}
+
+/* BOTONES */
+
+.clientes-fila-botones {
+  text-align: center;
+  padding: 22px 15px !important;
+}
+
+.btn-registrar-cliente,
+.btn-cancelar-cliente {
+  padding: 13px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  margin: 5px;
+}
+
+.btn-registrar-cliente {
+  background: #a85c3b;
+  color: white;
+}
+
+.btn-registrar-cliente:hover {
+  background: #75402c;
+  transform: translateY(-2px);
+}
+
+.btn-cancelar-cliente {
+  background: #777;
+  color: white;
+}
+
+.btn-cancelar-cliente:hover {
+  background: #555;
+}
+
+/* TARJETA DE CLIENTES */
+
+.tabla-clientes-card {
+  max-width: 1250px;
+  margin: 0 auto;
+  background: #fffdf9;
+  border: 1px solid #e7d8c6;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(75,45,25,.10);
+}
+
+/* ENCABEZADO DE TABLA */
+
+.tabla-clientes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tabla-clientes-header h2 {
+  font-family: Georgia, serif;
+  color: #573728;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.tabla-clientes-header p {
+  color: #817267;
+  font-size: 14px;
+  margin: 0;
+}
+
+.tabla-clientes-total {
+  background: #713b2c;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* BUSCADOR */
+
+.tabla-clientes-buscador {
+  margin-bottom: 20px;
+}
+
+.tabla-clientes-buscador input {
+  width: 100%;
+  max-width: 450px;
+  padding: 13px 17px;
+  border: 1px solid #ddcbb7;
+  border-radius: 9px;
+  background: white;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+}
+
+.tabla-clientes-buscador input:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 3px rgba(168,92,59,.12);
+}
+
+/* TABLA */
+
+.tabla-clientes-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #eadfce;
+}
+
+.tabla-clientes {
+  width: 100%;
+  min-width: 1150px;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+.tabla-clientes thead {
+  background: #573728;
+  color: white;
+}
+
+.tabla-clientes th {
+  padding: 17px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla-clientes td {
+  padding: 15px 12px;
+  font-size: 13px;
+  color: #584538;
+  border-bottom: 1px solid #eee5db;
+}
+
+.tabla-clientes tbody tr:nth-child(even) {
+  background: #faf5ed;
+}
+
+.tabla-clientes tbody tr:hover {
+  background: #f1e4d5;
+}
+
+.cliente-nombre {
+  color: #78432e !important;
+  font-weight: bold;
+}
+
+/* TACO RELACIONADO */
+
+.cliente-taco {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f1e1cf;
+  color: #78442e;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ACCIONES */
+
+.cliente-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn-cliente-editar,
+.btn-cliente-eliminar {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  white-space: nowrap;
+}
+
+.btn-cliente-editar {
+  background: #b47b35;
+}
+
+.btn-cliente-editar:hover {
+  background: #895b24;
+}
+
+.btn-cliente-eliminar {
+  background: #a94336;
+}
+
+.btn-cliente-eliminar:hover {
+  background: #792d25;
+}
+
+/* TABLA VACÍA */
+
+.tabla-clientes-vacia {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #907d6d !important;
+  font-size: 15px !important;
+}
+
+/* PIE */
+
+.tabla-clientes-footer {
+  text-align: center;
+  padding-top: 20px;
+  color: #988575;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+  .admin-clientes {
+    padding: 25px 10px;
+  }
+
+  .clientes-encabezado h1 {
+    font-size: 26px;
+  }
+
+  .formulario-clientes-titulo {
+    padding: 17px;
+  }
+
+  .campos-clientes td {
+    padding: 10px 6px;
+  }
+
+  .campos-clientes td:first-child {
+    width: 34%;
+    font-size: 12px;
+  }
+
+  .campos-clientes input,
+  .campos-clientes select,
+  .campos-clientes textarea {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .tabla-clientes-card {
+    padding: 15px;
+  }
+
+  .tabla-clientes-header h2 {
+    font-size: 21px;
+  }
+
+  .btn-registrar-cliente,
+  .btn-cancelar-cliente {
+    padding: 11px 16px;
+  }
+}
+
+/* ==========================================
+   DISEÑO ADMINISTRACIÓN TACOSNATI
+   TACOS Y CLIENTES
+========================================== */
+
+.admin-tacos,
+.admin-clientes {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  background: #f7f0e5;
+  color: #493326;
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+.admin-tacos *,
+.admin-clientes * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   ENCABEZADOS
+========================================== */
+
+.tacos-encabezado,
+.clientes-encabezado {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.tacos-etiqueta,
+.clientes-etiqueta {
+  color: #9c573b;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.tacos-encabezado h1,
+.clientes-encabezado h1 {
+  color: #85472f;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.tacos-linea,
+.clientes-linea {
+  width: 75px;
+  height: 4px;
+  background: #a85c3b;
+  border-radius: 10px;
+  margin: 15px auto;
+}
+
+.tacos-encabezado > p:last-child,
+.clientes-encabezado > p:last-child {
+  color: #76675a;
+  font-size: 15px;
+}
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+
+.formulario-tacos,
+.formulario-clientes {
+  max-width: 950px;
+  margin: 0 auto 40px;
+  background: #fffdf9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e7d8c6;
+  box-shadow: 0 5px 18px rgba(75,45,25,.10);
+}
+
+.formulario-tacos-titulo,
+.formulario-clientes-titulo {
+  background: #573728;
+  color: white;
+  padding: 20px 25px;
+}
+
+.formulario-tacos-titulo h2,
+.formulario-clientes-titulo h2 {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 0 0 7px;
+}
+
+.formulario-tacos-titulo p,
+.formulario-clientes-titulo p {
+  color: #f1dfd0;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ==========================================
+   CAMPOS DE LOS FORMULARIOS
+========================================== */
+
+.campos-tacos,
+.campos-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 20px 25px;
+}
+
+.campos-tacos tr,
+.campos-clientes tr {
+  border-bottom: 1px solid #eee4d8;
+}
+
+.campos-tacos tr:last-child,
+.campos-clientes tr:last-child {
+  border-bottom: none;
+}
+
+.campos-tacos td,
+.campos-clientes td {
+  padding: 17px 15px;
+}
+
+.campos-tacos td:first-child,
+.campos-clientes td:first-child {
+  width: 28%;
+  color: #60412f;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.campos-tacos input,
+.campos-tacos select,
+.campos-tacos textarea,
+.campos-clientes input,
+.campos-clientes select,
+.campos-clientes textarea {
+  width: 100%;
+  display: block;
+  padding: 13px 15px;
+  border: 1px solid #ddcbb7;
+  border-radius: 8px;
+  background: white;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+.campos-tacos textarea,
+.campos-clientes textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.campos-tacos input:focus,
+.campos-tacos select:focus,
+.campos-tacos textarea:focus,
+.campos-clientes input:focus,
+.campos-clientes select:focus,
+.campos-clientes textarea:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 3px rgba(168,92,59,.13);
+}
+
+/* ==========================================
+   BOTONES DE REGISTRO
+========================================== */
+
+.tacos-fila-botones,
+.clientes-fila-botones {
+  text-align: center;
+  padding: 22px 15px !important;
+}
+
+.btn-registrar-taco,
+.btn-registrar-cliente,
+.btn-cancelar-taco,
+.btn-cancelar-cliente {
+  padding: 13px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  margin: 5px;
+}
+
+.btn-registrar-taco,
+.btn-registrar-cliente {
+  background: #a85c3b;
+  color: white;
+}
+
+.btn-registrar-taco:hover,
+.btn-registrar-cliente:hover {
+  background: #75402c;
+  transform: translateY(-2px);
+}
+
+.btn-cancelar-taco,
+.btn-cancelar-cliente {
+  background: #777;
+  color: white;
+}
+
+.btn-cancelar-taco:hover,
+.btn-cancelar-cliente:hover {
+  background: #555;
+}
+
+/* ==========================================
+   TARJETAS DE LAS TABLAS
+========================================== */
+
+.tabla-tacos-card,
+.tabla-clientes-card {
+  max-width: 1250px;
+  margin: 0 auto;
+  background: #fffdf9;
+  border: 1px solid #e7d8c6;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(75,45,25,.10);
+}
+
+/* ENCABEZADOS DE LAS TABLAS */
+
+.tabla-tacos-header,
+.tabla-clientes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tabla-tacos-header h2,
+.tabla-clientes-header h2 {
+  font-family: Georgia, serif;
+  color: #573728;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.tabla-tacos-header p,
+.tabla-clientes-header p {
+  color: #817267;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* CONTADORES */
+
+.tabla-tacos-total,
+.tabla-clientes-total {
+  background: #713b2c;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ==========================================
+   BUSCADORES
+========================================== */
+
+.tabla-tacos-buscador,
+.tabla-clientes-buscador {
+  margin: 20px 0;
+}
+
+.tabla-tacos-buscador input,
+.tabla-clientes-buscador input {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 18px;
+  border: 1px solid #ddcbb7;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+.tabla-tacos-buscador input:focus,
+.tabla-clientes-buscador input:focus {
+  border-color: #a85c3b;
+  box-shadow: 0 0 0 4px rgba(168,92,59,.12);
+}
+
+.tabla-tacos-buscador input::placeholder,
+.tabla-clientes-buscador input::placeholder {
+  color: #9b8979;
+}
+
+/* ==========================================
+   TABLAS
+========================================== */
+
+.tabla-tacos-scroll,
+.tabla-clientes-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #eadfce;
+}
+
+.tabla-tacos,
+.tabla-clientes {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+.tabla-tacos thead,
+.tabla-clientes thead {
+  background: #573728;
+  color: white;
+}
+
+.tabla-tacos th,
+.tabla-clientes th {
+  padding: 17px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla-tacos td,
+.tabla-clientes td {
+  padding: 15px 12px;
+  font-size: 13px;
+  color: #584538;
+  border-bottom: 1px solid #eee5db;
+}
+
+.tabla-tacos tbody tr:nth-child(even),
+.tabla-clientes tbody tr:nth-child(even) {
+  background: #faf5ed;
+}
+
+.tabla-tacos tbody tr:hover,
+.tabla-clientes tbody tr:hover {
+  background: #f1e4d5;
+}
+
+/* ==========================================
+   TEXTOS DESTACADOS
+========================================== */
+
+.taco-nombre,
+.cliente-nombre {
+  color: #78432e !important;
+  font-weight: bold;
+}
+
+.taco-precio {
+  color: #8a4a2d !important;
+  font-weight: bold;
+}
+
+/* CATEGORÍAS */
+
+.taco-categoria,
+.cliente-taco {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f1e1cf;
+  color: #78442e;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ==========================================
+   BOTONES DE ACCIONES
+========================================== */
+
+.taco-acciones,
+.cliente-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn-taco-editar,
+.btn-cliente-editar,
+.btn-taco-eliminar,
+.btn-cliente-eliminar {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  white-space: nowrap;
+}
+
+.btn-taco-editar,
+.btn-cliente-editar {
+  background: #b47b35;
+}
+
+.btn-taco-editar:hover,
+.btn-cliente-editar:hover {
+  background: #895b24;
+}
+
+.btn-taco-eliminar,
+.btn-cliente-eliminar {
+  background: #a94336;
+}
+
+.btn-taco-eliminar:hover,
+.btn-cliente-eliminar:hover {
+  background: #792d25;
+}
+
+/* ==========================================
+   TABLAS VACÍAS
+========================================== */
+
+.tabla-tacos-vacia,
+.tabla-clientes-vacia {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #907d6d !important;
+  font-size: 15px !important;
+}
+
+/* ==========================================
+   PIE DE TABLAS
+========================================== */
+
+.tabla-tacos-footer,
+.tabla-clientes-footer {
+  text-align: center;
+  padding-top: 20px;
+  color: #988575;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+  .admin-tacos,
+  .admin-clientes {
+    padding: 25px 10px;
+  }
+
+  .tacos-encabezado h1,
+  .clientes-encabezado h1 {
+    font-size: 26px;
+  }
+
+  .formulario-tacos-titulo,
+  .formulario-clientes-titulo {
+    padding: 17px;
+  }
+
+  .campos-tacos td,
+  .campos-clientes td {
+    padding: 10px 6px;
+  }
+
+  .campos-tacos td:first-child,
+  .campos-clientes td:first-child {
+    width: 34%;
+    font-size: 12px;
+  }
+
+  .campos-tacos input,
+  .campos-tacos select,
+  .campos-tacos textarea,
+  .campos-clientes input,
+  .campos-clientes select,
+  .campos-clientes textarea {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .tabla-tacos-card,
+  .tabla-clientes-card {
+    padding: 15px;
+  }
+
+  .tabla-tacos-header h2,
+  .tabla-clientes-header h2 {
+    font-size: 21px;
+  }
+
+  .btn-registrar-taco,
+  .btn-registrar-cliente,
+  .btn-cancelar-taco,
+  .btn-cancelar-cliente {
+    padding: 11px 16px;
+  }
+}
+
+/* SECCIÓN DEL VIDEO */
+.seccion-video,
+.seccion-mapa {
+  margin-top: 70px;
+  padding: 20px;
+}
+
+.encabezado-video {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.encabezado-video span {
+  color: #d97706;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.encabezado-video h2 {
+  color: #78350f;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.encabezado-video p {
+  color: #666;
+  font-size: 16px;
+}
+
+.tarjeta-video {
+  max-width: 750px;
+  margin: auto;
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #78350f, #b45309);
+  color: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.icono-video {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.tarjeta-video h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-video p {
+  margin-bottom: 25px;
+}
+
+.boton-video {
+  display: inline-block;
+  padding: 13px 28px;
+  background: white;
+  color: #92400e;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.boton-video:hover {
+  background: #fef3c7;
+  transform: scale(1.05);
+}
+
+/* SECCIÓN DEL MAPA */
+.contenedor-mapa {
+  max-width: 950px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.contenedor-mapa iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+.elaborado-por {
+  display: block;
+  font-size: 11px;
+  color: #D994B0;
+  margin-top: 5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.pie {
+  background-color: #422719;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 4px solid #a76542;
+}
+
+.footer-elaborado {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #8b6652;
+  color: #e8c9b9;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* PIE DE PÁGINA TACOSNATI */
+
+.pie {
+  background-color: #422719;
+  color: #ffffff;
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 4px solid #a76542;
+}
+
+.pie h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.pie p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.footer-derechos {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.footer-elaborado {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #8b6652;
+  color: #e8c9b9;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
