@@ -6,9 +6,14 @@ const path = require("path");
 require("dotenv").config();
 
 const ca = process.env.DB_CA_CERT
-    ? process.env.DB_CA_CERT.replace(/\\n/g, "\n")
+    ? Buffer.from(
+        process.env.DB_CA_CERT.replace(/\\n/g, "\n"),
+        "utf8"
+    )
     : process.env.DB_CA_PATH
-        ? fs.readFileSync(path.resolve(__dirname, "..", process.env.DB_CA_PATH), "utf8")
+        ? fs.readFileSync(
+            path.resolve(__dirname, "..", process.env.DB_CA_PATH)
+        )
         : undefined;
 
 const configuracion = {
